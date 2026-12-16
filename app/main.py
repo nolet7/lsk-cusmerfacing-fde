@@ -66,6 +66,16 @@ def portal():
 def health():
     return {"status":"ok","mode":"synthetic-demo"}
 
+@app.get("/ready")
+def ready():
+    try:
+        with connect() as con:
+            con.execute("SELECT 1 FROM orders LIMIT 1")
+            con.execute("SELECT 1 FROM cases LIMIT 1")
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Database unavailable or uninitialized") from exc
+    return {"status": "ready"}
+
 @app.get("/api/v1/orders/{order_id}")
 def get_order(order_id:str, x_demo_tenant: str | None = Header(default=None)):
     return scoped_order(order_id,tenant(x_demo_tenant))

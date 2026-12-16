@@ -19,3 +19,16 @@ def test_scope_and_approval():
         assert result.status_code==200
         assert result.json()["approval_required"] is True
         assert result.json()["ai_mode"]=="deterministic-fallback"
+
+def test_readiness_reports_database_failure(monkeypatch):
+    import sqlite3
+    import app.main as main
+
+    def unavailable():
+        raise sqlite3.OperationalError("unavailable")
+
+    with TestClient(app) as client:
+        assert client.get("/ready").status_code == 200
+        monkeypatch.setattr(main, "connect", unavailable)
+        assert client.get("/ready").status_code == 503
+        assert client.get("/health").status_code == 200
