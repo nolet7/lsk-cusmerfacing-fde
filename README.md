@@ -1,5 +1,13 @@
 # LSK Customer-Facing Data & AI FDE
 
+## Release evidence
+
+Review the [runtime source](https://github.com/nolet7/lsk-cusmerfacing-fde/tree/production) and [validation entry point](https://github.com/nolet7/lsk-cusmerfacing-fde/blob/production/.github/workflows/logistics-tests.yml).
+
+Six local tests passed for the runtime branch. Review the pilot branch for onboarding and evaluation evidence.
+
+Run a deployment with a real identity provider, durable state, and synthetic tenant fixtures. Record cross-tenant denial, environment-specific release validation, and a rollback drill.
+
 A fictional B2B SaaS customer implementation lab, built for discovery, presales POCs, pilot adoption, and controlled production handover.
 
 ## CTO mandate
